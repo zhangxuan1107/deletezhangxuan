@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="MAIN" Id="{9fbb43b6-1fc0-4bab-af23-555ea77c329c}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	PowerEnable1Fun					: MC_Power;
+	JogFowardFun					: Mc_Jog;
+	JogBackwardsFun					: Mc_Jog;
+	MoveAbsoluteFun					: MC_MoveAbsolute;
+	
+
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+Init();
+
+GVLZhangxuan.CurrentPositionAxis_1	:=GVLZhangxuan.axis_1.NcToPlc.ActPos;
+
+(*根据选择的伺服显示对应的信息         *)
+
+
+
+(*伺服使能函数*)
+PowerEnable1Fun(
+	Axis:=GVLZhangxuan.axis_1, 
+	Enable:= GVLZhangxuan.PowerEnableAxis_1, 
+	Enable_Positive:= TRUE, 
+	Enable_Negative:= TRUE, 
+	Override:= , 
+	BufferMode:= , 
+	Options:= , 
+	Status=> , 
+	Busy=> , 
+	Active=> , 
+	Error=> , 
+	ErrorID=> );
+
+(*JOG+函数*)	
+JogFowardFun(
+	Axis:= GVLZhangxuan.axis_1, 
+	JogForward:= GVLZhangxuan.JogFowardAxis_1, 
+	JogBackwards:= , 
+	Mode:= , 
+	Position:= , 
+	Velocity:= , 
+	Acceleration:= , 
+	Deceleration:= , 
+	Jerk:= , 
+	Done=> , 
+	Busy=> , 
+	Active=> , 
+	CommandAborted=> , 
+	Error=> , 
+	ErrorID=> );
+	
+(*JOG-函数*)
+JogBackwardsFun(
+	Axis:= GVLZhangxuan.axis_1, 
+	JogForward:= , 
+	JogBackwards:= GVLZhangxuan.JobBackwordAxis_1, 
+	Mode:= , 
+	Position:= , 
+	Velocity:= , 
+	Acceleration:= , 
+	Deceleration:= , 
+	Jerk:= , 
+	Done=> , 
+	Busy=> , 
+	Active=> , 
+	CommandAborted=> , 
+	Error=> , 
+	ErrorID=> );
+	
+(*移动绝对位置*)
+MoveAbsoluteFun(
+	Axis:= GVLZhangxuan.axis_1, 
+	Execute:= GVLZhangxuan.EnableMoveTaggetABSPosAxis_1, 
+	Position:= GVLZhangxuan.TaggetABSPositionAxis_1, 
+	Velocity:=100 , 
+	Acceleration:= , 
+	Deceleration:= , 
+	Jerk:= , 
+	BufferMode:= , 
+	Options:= , 
+	Done=> , 
+	Busy=> , 
+	Active=> , 
+	CommandAborted=> , 
+	Error=> , 
+	ErrorID=> );
+	 GVLZhangxuan.EnableMoveTaggetABSPosAxis_1:=FALSE;]]></ST>
+    </Implementation>
+    <LineIds Name="MAIN">
+      <LineId Id="132" Count="0" />
+      <LineId Id="103" Count="0" />
+      <LineId Id="131" Count="0" />
+      <LineId Id="102" Count="0" />
+      <LineId Id="134" Count="0" />
+      <LineId Id="133" Count="0" />
+      <LineId Id="136" Count="0" />
+      <LineId Id="135" Count="0" />
+      <LineId Id="104" Count="0" />
+      <LineId Id="77" Count="0" />
+      <LineId Id="25" Count="11" />
+      <LineId Id="41" Count="0" />
+      <LineId Id="78" Count="0" />
+      <LineId Id="57" Count="0" />
+      <LineId Id="59" Count="14" />
+      <LineId Id="58" Count="0" />
+      <LineId Id="74" Count="0" />
+      <LineId Id="79" Count="15" />
+      <LineId Id="75" Count="0" />
+      <LineId Id="105" Count="0" />
+      <LineId Id="123" Count="0" />
+      <LineId Id="108" Count="14" />
+      <LineId Id="106" Count="0" />
+      <LineId Id="127" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

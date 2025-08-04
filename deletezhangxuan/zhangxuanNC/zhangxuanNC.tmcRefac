@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Refactors>
+  <Renames>
+    <RenamedType>
+      <Type guid="9ffc885c-b5ea-42e5-8a43-c7defcc205f5">POU</Type>
+      <From>POU</From>
+      <To>Axis_PTP</To>
+    </RenamedType>
+  </Renames>
+</Refactors>
