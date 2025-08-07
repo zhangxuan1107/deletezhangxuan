@@ -3,20 +3,337 @@
   <POU Name="Axis_PTP" Id="{9ffc885c-b5ea-42e5-8a43-c7defcc205f5}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK PUBLIC Axis_PTP
 VAR_INPUT
+	Execute								:BOOL;
+	Ref									:AXIS_REF;
+	                        			
+	mcPower								:Mc_Power;			//伺服使能控制
+	enablePower							:BOOL;				//伺服使能开关信号
+	                        			
+	mcJog								:MC_JOG;
+	mcMoveAbsolute						:MC_MoveAbsolute;			//move到绝对位置
+	mcMoveRelative						:MC_MoveRelative;			//move到相对位置
+	                        			
+	mcReset								:MC_Reset;					//复位
+	mcStop								:MC_Stop;					//停止
+	
+	mcTorqueControl						:MC_TorqueControl;			//扭矩控制  
+	mcWriteDriveOperationMode			:MC_WriteDriveOperationMode;  //模式切换
+	mcReadDriveOperationMode			:MC_ReadDriveOperationMode;  //读模式
+	Target								:LREAL;
+	Velo								:LREAL:=200;				//速度
+	Acc									:LREAL:=1500;			//加速度
+	Dec									:LREAL:=1500;			//减速度
+	Jerk								:LREAL:=1200;			
+	
+	
+	DriveOperationMode					:E_DriveOperationMode;  //控制模式
+	options								:ST_TorqueControlOptions;
 END_VAR
 
 VAR_OUTPUT
 END_VAR
 
 VAR
+	Done:					BOOL;(*功能块执行完成状态*)
+	Busy: 					BOOL;(*功能块正在执行状态*)
+	Active:					BOOL;
+	CommandAborted:			BOOL;
+	Error:					BOOL;
+	ErrorID:				UDINT;
 END_VAR
 
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[;]]></ST>
     </Implementation>
+    <Action Name="aJogB" Id="{ec437df7-3567-4983-9a70-654e99bbfac3}">
+      <Implementation>
+        <ST><![CDATA[(*jog- *)
+IF 	NOT Busy
+	OR  (NOT Execute)	THEN	
+mcJog(
+	JogForward:= 	FALSE,
+	JogBackwards:= 	Execute,
+	Mode:= 			MC_JOGMODE_CONTINOUS,
+	Position:= 		,
+	Velocity:= 		Velo,
+	Acceleration:= 	Acc,
+	Deceleration:= 	Dec,
+	Jerk:= 			Jerk,
+	Axis:= 			Ref,
+	Busy=> 			Busy,
+	Active=> 		Active,
+	CommandAborted=> CommandAborted,
+	Error=> 		Error,
+	ErrorID=> 		ErrorID
+	);
+	
+END_IF]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aJogF" Id="{1245b50a-09ad-40cb-859e-b47da70fef19}">
+      <Implementation>
+        <ST><![CDATA[(*jog+ *)
+
+IF 	NOT Busy
+	OR  (NOT Execute)	THEN	
+mcJog(
+	JogForward:= 	Execute,
+	JogBackwards:= 	FALSE,
+	Mode:= 			MC_JOGMODE_CONTINOUS,
+	Position:= 		,
+	Velocity:= 		Velo,
+	Acceleration:= 	Acc,
+	Deceleration:= 	Dec,
+	Jerk:= 			Jerk,
+	Axis:= 			Ref,
+	Busy=> 			Busy,
+	Active=> 		Active,
+	CommandAborted=> CommandAborted,
+	Error=> 		Error,
+	ErrorID=> 		ErrorID
+	);
+END_IF]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aMoveAbs" Id="{1693fb0f-7ed5-4d72-9cf1-8ae28867ebba}">
+      <Implementation>
+        <ST><![CDATA[(*move 绝对位置 *)
+mcMoveAbsolute(
+	Execute:= 		Execute,
+	Position:= 		Target,
+	Velocity:= 		Velo,
+	Acceleration:= 	Acc,
+	Deceleration:= 	Dec,
+	Jerk:= 			Jerk,
+	Axis:= 			Ref,
+	Done=> 			Done,
+	Busy=> 			Busy,
+	Active=> 		Active,
+	CommandAborted=> CommandAborted,
+	Error=> 		Error,
+	ErrorID=> 		ErrorID
+	);]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aMoveOff" Id="{3623334c-878b-46b1-9d95-09abdeba2be6}">
+      <Implementation>
+        <ST><![CDATA[mcJog(
+	JogForward:= 	FALSE,
+	JogBackwards:= 	FALSE,
+	Axis:= 			Ref,
+	);
+
+mcMoveAbsolute(
+	Execute:= 		FALSE,
+	Axis:= 			Ref,
+	);
+
+mcMoveRelative(
+	Execute:= 		FALSE,
+	Axis:= 			Ref,
+	);
+
+
+Done:=FALSE;
+Busy:=FALSE;
+Active:=FALSE;
+CommandAborted:=FALSE;
+Error:=FALSE;]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aMoveRel" Id="{4577590b-470d-4043-b9a6-b1834f03427d}">
+      <Implementation>
+        <ST><![CDATA[(*move 相对位置 *)
+mcMoveRelative(
+	Execute:= 		Execute,
+	Distance:= 		Target,
+	Velocity:= 		Velo,
+	Acceleration:= 	Acc,
+	Deceleration:= 	Dec,
+	Jerk:= 			Jerk,
+	Axis:= 			Ref,
+	Done=> 			Done,
+	Busy=> 			Busy,
+	Active=> 		Active,
+	CommandAborted=> CommandAborted,
+	Error=> 		Error,
+	ErrorID=> 		ErrorID
+	);]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aPower" Id="{0539393f-82cf-4ea3-89da-d0e543ba01f6}">
+      <Implementation>
+        <ST><![CDATA[mcPower(
+	Axis:= Ref, 
+	Enable:= enablePower, 
+	Enable_Positive:= TRUE, 
+	Enable_Negative:= TRUE, 
+	Override:= , 
+	BufferMode:= , 
+	Options:= , 
+	Status=> , 
+	Busy=> , 
+	Active=> , 
+	Error=> , 
+	ErrorID=> );]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aReset" Id="{7839004f-8f74-4c09-8797-cb33fd933c31}">
+      <Implementation>
+        <ST><![CDATA[mcReset(
+	Execute:= 	Execute,
+	Axis:= 		Ref,
+	);
+]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aStop" Id="{34a0c2eb-6757-4af1-a3ad-0cff31aedcdf}">
+      <Implementation>
+        <ST><![CDATA[
+mcStop(
+	Execute:= 		Execute,
+	Deceleration:= 	Dec,
+	Jerk:= 			Jerk,
+	Options:= 		,
+	Axis:= 			Ref,
+	Done=> 			Done,
+	Busy=> 			Busy,
+	Active=> 		Active,
+	CommandAborted=> CommandAborted,
+	Error=> 		Error,
+	ErrorID=> 		ErrorID
+	);]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aTorqueControl" Id="{b525a66b-90ee-4e2a-b110-07be0e40797b}">
+      <Implementation>
+        <ST><![CDATA[//IF NOT Busy	THEN
+
+options.ManualTorqueStartValue:=Ref.NcToPlc.ActTorque;
+options.EnableManualTorqueStartValue:=TRUE;
+
+//读设备控制模式	
+mcReadDriveOperationMode(
+	Axis:= Ref, 
+	Execute:= TRUE, 
+	Options:= , 
+	Done=> , 
+	Busy=> , 
+	Error=> , 
+	ErrorID=> ErrorID, 
+	DriveOperationMode=> DriveOperationMode);
+	
+//写设备控制模式
+//mcWriteDriveOperationMode(
+//	Axis:= Ref, 
+//	Execute:= TRUE, 
+//	DriveOperationMode:= E_DriveOperationMode.DriveOperationMode_Torque, 
+//	Options:= , 
+//	Done=> , 
+//	Busy=> , 
+//	Error=> , 
+//	ErrorID=> ErrorID);
+
+//写完后再次读设备控制模式
+mcReadDriveOperationMode(
+	Axis:= Ref, 
+	Execute:= TRUE, 
+	Options:= , 
+	Done=> , 
+	Busy=> , 
+	Error=> , 
+	ErrorID=> , 
+	DriveOperationMode=> DriveOperationMode);
+	
+	
+//扭矩控制
+mcTorqueControl(
+	Axis:= Ref, 
+	Execute:= Execute, 
+	ContinuousUpdate:= TRUE, 
+	Relative:= , 
+	Torque:= 100, //10%
+	TorqueRamp:=100 , 
+	VelocityLimitHigh:= 1000, 
+	VelocityLimitLow:= 100, 
+	BufferMode:= , 
+	Options:= options, 
+	InTorque=> , 
+	Busy=> , 
+	Active=> , 
+	CommandAborted=> , 
+	Error=> , 
+	ErrorId=> ErrorID);
+//END_IF]]></ST>
+      </Implementation>
+    </Action>
     <LineIds Name="Axis_PTP">
       <LineId Id="9" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aJogB">
+      <LineId Id="1" Count="0" />
+      <LineId Id="24" Count="0" />
+      <LineId Id="23" Count="0" />
+      <LineId Id="3" Count="14" />
+      <LineId Id="21" Count="1" />
+      <LineId Id="20" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aJogF">
+      <LineId Id="1" Count="0" />
+      <LineId Id="21" Count="0" />
+      <LineId Id="18" Count="0" />
+      <LineId Id="22" Count="0" />
+      <LineId Id="3" Count="14" />
+      <LineId Id="2" Count="0" />
+      <LineId Id="20" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aMoveAbs">
+      <LineId Id="1" Count="0" />
+      <LineId Id="3" Count="13" />
+      <LineId Id="2" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aMoveOff">
+      <LineId Id="2" Count="15" />
+      <LineId Id="22" Count="4" />
+      <LineId Id="1" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aMoveRel">
+      <LineId Id="1" Count="0" />
+      <LineId Id="3" Count="13" />
+      <LineId Id="2" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aPower">
+      <LineId Id="26" Count="11" />
+      <LineId Id="1" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aReset">
+      <LineId Id="2" Count="1" />
+      <LineId Id="5" Count="1" />
+      <LineId Id="1" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aStop">
+      <LineId Id="2" Count="12" />
+      <LineId Id="1" Count="0" />
+    </LineIds>
+    <LineIds Name="Axis_PTP.aTorqueControl">
+      <LineId Id="21" Count="0" />
+      <LineId Id="65" Count="1" />
+      <LineId Id="64" Count="0" />
+      <LineId Id="62" Count="0" />
+      <LineId Id="23" Count="0" />
+      <LineId Id="40" Count="7" />
+      <LineId Id="39" Count="0" />
+      <LineId Id="48" Count="1" />
+      <LineId Id="31" Count="7" />
+      <LineId Id="30" Count="0" />
+      <LineId Id="63" Count="0" />
+      <LineId Id="50" Count="10" />
+      <LineId Id="24" Count="0" />
+      <LineId Id="61" Count="0" />
+      <LineId Id="2" Count="15" />
+      <LineId Id="1" Count="0" />
+      <LineId Id="19" Count="0" />
     </LineIds>
   </POU>
 </TcPlcObject>

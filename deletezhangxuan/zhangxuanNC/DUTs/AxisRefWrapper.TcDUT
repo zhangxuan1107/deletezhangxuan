@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="AxisRefWrapper" Id="{0cc114f2-428b-4a0d-bd02-82c572b8a137}">
+    <Declaration><![CDATA[TYPE AxisRefWrapper  :
+STRUCT
+	AxisRef : REFERENCE TO AXIS_REF;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

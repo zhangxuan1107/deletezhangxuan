@@ -18,6 +18,9 @@
     <LibraryReferences>{9b0cee74-d8da-4227-94e1-c526389fcac1}</LibraryReferences>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="DUTs\AxisRefWrapper.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
@@ -29,9 +32,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="POUs\MAIN.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="POUs\POUzx.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="POUs\初始化\Init.TcPOU">
