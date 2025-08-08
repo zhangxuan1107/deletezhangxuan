@@ -28,12 +28,16 @@ VAR_INPUT
 	
 	DriveOperationMode					:E_DriveOperationMode;  //控制模式
 	options								:ST_TorqueControlOptions;
+	
 END_VAR
 
 VAR_OUTPUT
 END_VAR
 
 VAR
+	outDriveOperationMode					:E_DriveOperationMode;  //控制模式
+	outInTorque								:BOOL;
+	
 	Done:					BOOL;(*功能块执行完成状态*)
 	Busy: 					BOOL;(*功能块正在执行状态*)
 	Active:					BOOL;
@@ -222,18 +226,18 @@ mcReadDriveOperationMode(
 	Busy=> , 
 	Error=> , 
 	ErrorID=> ErrorID, 
-	DriveOperationMode=> DriveOperationMode);
+	DriveOperationMode=> outDriveOperationMode);
 	
 //写设备控制模式
-//mcWriteDriveOperationMode(
-//	Axis:= Ref, 
-//	Execute:= TRUE, 
-//	DriveOperationMode:= E_DriveOperationMode.DriveOperationMode_Torque, 
-//	Options:= , 
-//	Done=> , 
-//	Busy=> , 
-//	Error=> , 
-//	ErrorID=> ErrorID);
+mcWriteDriveOperationMode(
+	Axis:= Ref, 
+	Execute:= TRUE, 
+	DriveOperationMode:= E_DriveOperationMode.DriveOperationMode_Torque, 
+	Options:= , 
+	Done=> , 
+	Busy=> , 
+	Error=> , 
+	ErrorID=> ErrorID);
 
 //写完后再次读设备控制模式
 mcReadDriveOperationMode(
@@ -244,7 +248,7 @@ mcReadDriveOperationMode(
 	Busy=> , 
 	Error=> , 
 	ErrorID=> , 
-	DriveOperationMode=> DriveOperationMode);
+	DriveOperationMode=> outDriveOperationMode);
 	
 	
 //扭矩控制
@@ -252,11 +256,11 @@ mcTorqueControl(
 	Axis:= Ref, 
 	Execute:= Execute, 
 	ContinuousUpdate:= TRUE, 
-	Relative:= , 
-	Torque:= 100, //10%
+	Relative:= TRUE, 
+	Torque:= 2, //10%
 	TorqueRamp:=100 , 
-	VelocityLimitHigh:= 1000, 
-	VelocityLimitLow:= 100, 
+	VelocityLimitHigh:= 5000, 
+	VelocityLimitLow:= 2000, 
 	BufferMode:= , 
 	Options:= options, 
 	InTorque=> , 

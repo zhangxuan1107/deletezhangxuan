@@ -1458,17 +1458,13 @@ External Setpoint Generation:
 				<SvbTask Priority="12" CycleTime="100000" AmsPort="511">
 					<Name>NC-Task 1 SVB</Name>
 				</SvbTask>
-				<Axis Id="1" CreateSymbols="true" AxisType="1">
-					<Name>Axis 1</Name>
+				<Axis Id="2" CreateSymbols="true" AxisType="1">
+					<Name>Axis 2</Name>
 					<AxisPara>
-						<Velo RefSearch="1000" RefSync="1000"/>
 						<OtherSettings AllowMotionCmdToSlave="true"/>
 					</AxisPara>
 					<Encoder Name="Enc" EncType="19">
-						<EncPara MaxCount="#xffffffff">
-							<TimeComp TimeCompMode="1"/>
-							<ParameterChanged>32</ParameterChanged>
-						</EncPara>
+						<EncPara ScaleFactorNumerator="360" ScaleFactorDenominator="8388608" MaxCount="#xffffffff"/>
 						<Vars VarGrpType="1">
 							<Name>Inputs</Name>
 							<Var>
@@ -1528,8 +1524,7 @@ External Setpoint Generation:
 					<Drive Name="Drive" DrvType="16">
 						<DrvPara MaxCount="#xffffffff" DriveControlDWord="#x00020100">
 							<Analog TorqueSetpointScale="10" ScaleFactorActTorque="0.1"/>
-							<TimeComp TimeCompMode="1" TaskDelayCycles="1"/>
-							<ParameterChanged>32</ParameterChanged>
+							<TimeComp TaskDelayCycles="1"/>
 						</DrvPara>
 						<Vars VarGrpType="1">
 							<Name>Inputs</Name>
@@ -1584,6 +1579,7 @@ External Setpoint Generation:
 					</Drive>
 					<Controller Name="Ctrl" CtrType="1">
 						<CtrPara PriorControlFactor="1">
+							<PosDiffControl Range="10"/>
 							<Observer BandWidth="20"/>
 						</CtrPara>
 					</Controller>
@@ -1606,7 +1602,7 @@ External Setpoint Generation:
 		</Motion>
 		<Plc>
 			<Project GUID="{DEF68411-E9AD-4759-ABC5-0BFED503A26B}" Name="zhangxuanNC" PrjFilePath="zhangxuanNC\zhangxuanNC.plcproj" TmcFilePath="zhangxuanNC\zhangxuanNC.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="zhangxuanNC\zhangxuanNC.tmc" TmcHash="{EDEC5223-20AF-9D44-1869-8D83DBF13138}">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="zhangxuanNC\zhangxuanNC.tmc" TmcHash="{64B61A49-723F-3437-9438-DBB4567076D9}">
 					<Name>zhangxuanNC Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="1">
@@ -1705,9 +1701,8 @@ External Setpoint Generation:
 			</Project>
 		</Plc>
 		<Io>
-			<Device Id="2" DevType="111" DevFlags="#x0003" AmsPort="28674" AmsNetId="192.168.110.214.3.1" RemoteName="Device 2 (EtherCAT)INOVANCE" InfoImageId="2">
-				<Name>Device 2 (EtherCAT)INOVANCE</Name>
-				<Comment><![CDATA[汇川PLC]]></Comment>
+			<Device Id="2" DevType="111" DevFlags="#x0003" AmsPort="28674" AmsNetId="192.168.110.214.3.1" RemoteName="Device 2 (EtherCAT)" InfoImageId="2">
+				<Name>Device 2 (EtherCAT)</Name>
 				<AddressInfo>
 					<Pnp>
 						<DeviceDesc>? (Killer E2600 Gigabit Ethernet Controller)</DeviceDesc>
@@ -1724,78 +1719,12 @@ External Setpoint Generation:
 					<EtherCAT SlaveType="2" PdiType="#x0c80" MboxDataLinkLayer="true" StateMBoxPolling="true" CycleMBoxPollingTime="0" CoeType="13" EoeType="2" VendorId="#x00100000" ProductCode="#x000c010d" RevisionNo="#x00010000" InfoDataAddr="true" InfoDataSoeDS401="true" InfoDataDcTimes="true" TimeoutStateChange2="9000" TimeoutMailbox2="2000" PortPhys="17" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="SV660_1Axis_00916" Desc="InoSV660N" PortABoxInfo="#x00ffffff">
 						<SyncMan>001000012600010001000000220000020001001026010000</SyncMan>
 						<SyncMan>001400012200010002000000220000020001001422010000</SyncMan>
-						<SyncMan>001813006400010003000000000000000c00001864010000</SyncMan>
+						<SyncMan>001817006400010003000000000000000c00001864010000</SyncMan>
 						<SyncMan>001c1d002000010004000000000000001c00001c20010000</SyncMan>
 						<Fmmu>0000000000000000001800020100000001000000000000000000000000000000</Fmmu>
 						<Fmmu>0000000000000000001c00010100000002000000000000000000000000000000</Fmmu>
 						<Fmmu>00000000000000000d0800010100000003000000000000000000000000000000</Fmmu>
 						<SwitchPortData>01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000</SwitchPortData>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuName></SuName>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
-						<SuTask>#x00000000</SuTask>
 						<DcData>0003000000000000000000000000000001000000000000000000000000000000</DcData>
 						<DcMode>4443000000000000000000000000000044432d53796e6368726f6e000000000000000000000000000000000000000000000000000000000000000000000000030100000000000000000000000000000000000000000000000000000000000000</DcMode>
 						<MBoxUserCmdData>02000300090000001200000003000000000000000000000000000000000000002060600001000000084d6f646573206f66206f7065726174696f6e00</MBoxUserCmdData>
@@ -1843,9 +1772,6 @@ External Setpoint Generation:
 							<Entry Name="Torque actual value" Index="#x6077">
 								<Type>INT</Type>
 							</Entry>
-							<Entry Name="Modes of operation display" Index="#x6061">
-								<Type>SINT</Type>
-							</Entry>
 							<Entry Name="Following error actual value" Index="#x60f4">
 								<Type>DINT</Type>
 							</Entry>
@@ -1860,9 +1786,6 @@ External Setpoint Generation:
 							</Entry>
 							<Entry Name="Digital inputs" Index="#x60fd">
 								<Type>UDINT</Type>
-							</Entry>
-							<Entry Name="Velocity actual value" Index="#x606c">
-								<Type>DINT</Type>
 							</Entry>
 						</Pdo>
 						<Pdo Name="Inputs" Index="#x1b02" Flags="#x0010">
@@ -1998,26 +1921,14 @@ External Setpoint Generation:
 							<Entry Name="Target position" Index="#x607a">
 								<Type>DINT</Type>
 							</Entry>
-							<Entry Name="Target velocity" Index="#x60ff">
-								<Type>DINT</Type>
-							</Entry>
-							<Entry Name="Target torque" Index="#x6071">
-								<Type>INT</Type>
-							</Entry>
-							<Entry Name="Modes of operation" Index="#x6060">
-								<Type>SINT</Type>
-							</Entry>
 							<Entry Name="Touch probe function" Index="#x60b8">
 								<Type>UINT</Type>
-							</Entry>
-							<Entry Name="Max profile velocity" Index="#x607f">
-								<Type>UDINT</Type>
 							</Entry>
 							<Entry Name="Physical outputs" Index="#x60fe" Sub="#x01">
 								<Type>UDINT</Type>
 							</Entry>
 						</Pdo>
-						<Pdo Name="Outputs" Index="#x1702" InOut="1" Flags="#x0010" SyncMan="2">
+						<Pdo Name="Outputs" Index="#x1702" InOut="1" Flags="#x0010">
 							<ExcludePdo>#x1600</ExcludePdo>
 							<ExcludePdo>#x1701</ExcludePdo>
 							<ExcludePdo>#x1703</ExcludePdo>
@@ -2073,7 +1984,7 @@ External Setpoint Generation:
 								<Type>UINT</Type>
 							</Entry>
 						</Pdo>
-						<Pdo Name="Outputs" Index="#x1704" InOut="1" Flags="#x0010">
+						<Pdo Name="Outputs" Index="#x1704" InOut="1" Flags="#x0010" SyncMan="2">
 							<ExcludePdo>#x1600</ExcludePdo>
 							<ExcludePdo>#x1701</ExcludePdo>
 							<ExcludePdo>#x1702</ExcludePdo>
@@ -2141,7 +2052,7 @@ External Setpoint Generation:
 						<CoeProfile ProfileNo="402"/>
 					</EtherCAT>
 				</Box>
-				<EtherCAT DcSyncMode="3" EnableVirtualSwitch="true" MaxSwitchPorts="2" MaxSwitchFrames="120" MaxSwitchMACs="100"/>
+				<EtherCAT DcSyncMode="3" EnableVirtualSwitch="true" MaxSwitchPorts="2" MaxSwitchFrames="120"/>
 			</Device>
 		</Io>
 	</Project>
@@ -2149,8 +2060,8 @@ External Setpoint Generation:
 		<MappingInfo Identifier="{00000000-0010-0304-3000-040310000403}" Id="#x02030010"/>
 		<MappingInfo Identifier="{00000000-0020-0304-3000-040321000403}" Id="#x02030020"/>
 		<MappingInfo Identifier="{08502004-0010-0500-0020-500830000403}" Id="#x02030030" Watchdog="04000000040000000400000004000000"/>
-		<OwnerA Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
-			<OwnerB Name="TIID^Device 2 (EtherCAT)INOVANCE^Drive 1 (InoSV660N)">
+		<OwnerA Name="TINC^NC-Task 1 SAF^Axes^Axis 2">
+			<OwnerB Name="TIID^Device 2 (EtherCAT)^Drive 1 (InoSV660N)">
 				<Link VarA="Drive^Inputs^In^nDataIn1" VarB="Inputs^Following error actual value"/>
 				<Link VarA="Drive^Inputs^In^nDataIn3[0]" VarB="Inputs^Torque actual value"/>
 				<Link VarA="Drive^Inputs^In^nDcOutputTime" VarB="InfoData^DcOutputShift"/>
@@ -2158,12 +2069,17 @@ External Setpoint Generation:
 				<Link VarA="Drive^Inputs^In^nState2" VarB="Inputs^Statusword" Size="8" OffsB="8"/>
 				<Link VarA="Drive^Inputs^In^nState4" VarB="WcState^InputToggle" Size="1" OffsA="1"/>
 				<Link VarA="Drive^Inputs^In^nState4" VarB="WcState^WcState"/>
+				<Link VarA="Drive^Inputs^In^nState5" VarB="Inputs^Modes of operation display"/>
 				<Link VarA="Drive^Outputs^Out^nCtrl1" VarB="Outputs^Controlword"/>
 				<Link VarA="Drive^Outputs^Out^nCtrl2" VarB="Outputs^Controlword" Size="8" OffsB="8"/>
+				<Link VarA="Drive^Outputs^Out^nCtrl5" VarB="Outputs^Modes of operation"/>
 				<Link VarA="Drive^Outputs^Out^nDataOut1" VarB="Outputs^Target position"/>
+				<Link VarA="Drive^Outputs^Out^nDataOut2" VarB="Outputs^Target velocity"/>
+				<Link VarA="Drive^Outputs^Out^nDataOut4[0]" VarB="Outputs^Target torque"/>
 				<Link VarA="Enc^Inputs^In^nDataIn1" VarB="Inputs^Position actual value"/>
 				<Link VarA="Enc^Inputs^In^nDataIn3" VarB="Inputs^Touch probe pos1 pos value"/>
 				<Link VarA="Enc^Inputs^In^nDataIn5" VarB="Inputs^Touch probe pos2 pos value"/>
+				<Link VarA="Enc^Inputs^In^nDataIn7" VarB="Inputs^Velocity actual value"/>
 				<Link VarA="Enc^Inputs^In^nDcInputTime" VarB="InfoData^DcInputShift"/>
 				<Link VarA="Enc^Inputs^In^nState4" VarB="WcState^InputToggle" Size="1" OffsA="1"/>
 				<Link VarA="Enc^Inputs^In^nState4" VarB="WcState^WcState"/>
@@ -2174,7 +2090,7 @@ External Setpoint Generation:
 			</OwnerB>
 		</OwnerA>
 		<OwnerA Name="TIPC^zhangxuanNC^zhangxuanNC Instance">
-			<OwnerB Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
+			<OwnerB Name="TINC^NC-Task 1 SAF^Axes^Axis 2">
 				<Link VarA="PlcTask Inputs^GVLZhangxuan.Axis_Values[1].Ref.NcToPlc" VarB="Outputs^ToPlc"/>
 				<Link VarA="PlcTask Outputs^GVLZhangxuan.Axis_Values[1].Ref.PlcToNc" VarB="Inputs^FromPlc"/>
 			</OwnerB>
